@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiny-compiler-bytecode-vm"
+version = "1.0.0"
+description = "Tiny compiler and bytecode VM from scratch in pure stdlib Python: hand-written lexer and recursive-descent parser for a tiny imperative language, AST to stack-machine bytecode compiler with constant pool and jump patching, bytecode VM with call frames and a step limit, tree-walking interpreter as an independent oracle, disassembler, bundled programs with hand-checked outputs. Fully offline, deterministic, no dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+tinyvm = "tinyvm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
