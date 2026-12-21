@@ -37,7 +37,7 @@ class Parser:
         self._tokens = tokens
         self._pos = 0
 
-    # -- token helpers ---------------------------------------------------
+    # -- token helpers -------------------------------------------------
 
     def _peek(self) -> Token:
         return self._tokens[self._pos]
@@ -68,7 +68,7 @@ class Parser:
     def _fail(message: str, tok: Token) -> None:
         raise CompileError(message, tok.line, tok.column)
 
-    # -- entry point -----------------------------------------------------
+    # -- entry point ---------------------------------------------------
 
     def parse_program(self) -> nodes.Program:
         first = self._peek()
