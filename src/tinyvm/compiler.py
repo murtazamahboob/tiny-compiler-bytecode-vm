@@ -51,7 +51,7 @@ class _FunctionCompiler:
             self._constants.append(value)
         return self._constant_index[key]
 
-    # -- scope helpers ---------------------------------------------------
+    # -- scope helpers -----------------------------------------------------
 
     def _declare(self, name: str, node) -> int:
         scope = self._scopes[-1]
@@ -81,7 +81,7 @@ class _FunctionCompiler:
         self._scopes.pop()
         self._next_slot = saved_next_slot
 
-    # -- statements ------------------------------------------------------
+    # -- statements --------------------------------------------------------
 
     def compile_block(self, statements: tuple) -> None:
         saved = self._push_scope()
@@ -146,7 +146,7 @@ class _FunctionCompiler:
             return
         raise AssertionError(f"unknown statement {stmt!r}")
 
-    # -- expressions -----------------------------------------------------
+    # -- expressions ---------------------------------------------------------
 
     def compile_expr(self, expr) -> None:
         if isinstance(expr, nodes.IntLit):
@@ -248,7 +248,7 @@ class Compiler:
             self._signatures[func.name] = len(func.params)
             self._order.append(func.name)
 
-    # -- lookups used by _FunctionCompiler -------------------------------
+    # -- lookups used by _FunctionCompiler --------------------------------
 
     def function_index(self, name: str, node) -> int:
         if name not in self._signatures:
@@ -269,7 +269,7 @@ class Compiler:
         self._global_names.append(name)
         return slot
 
-    # -- entry point -----------------------------------------------------
+    # -- entry point ---------------------------------------------------------
 
     def compile(self) -> bc.CompiledProgram:
         main_compiler = _FunctionCompiler(self, "<main>", (), is_main=True)
