@@ -102,7 +102,7 @@ class Interpreter:
                 f"step limit of {self._step_limit} exceeded (possible infinite loop)"
             )
 
-    # -- statements ------------------------------------------------------
+    # -- statements ---------------------------------------------------------
 
     def _exec_block(self, statements: tuple, env: _Env) -> None:
         child = _Env(parent=env)
@@ -154,7 +154,7 @@ class Interpreter:
             return
         raise AssertionError(f"unknown statement {stmt!r}")
 
-    # -- expressions -----------------------------------------------------
+    # -- expressions ---------------------------------------------------------
 
     def _eval(self, expr, env: _Env):
         self._step()
